@@ -1,0 +1,10 @@
+@font-face {
+    font-family: "Montserrat";
+    src: url("variable.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Montserrat";
+    font-style: italic;
+    src: url("variable-italic.ttf") format("truetype");
+}

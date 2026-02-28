@@ -1,0 +1,10 @@
+@font-face {
+    font-family: "Bodoni Moda";
+    src: url("variable.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Bodoni Moda";
+    font-style: italic;
+    src: url("variable-italic.ttf") format("truetype");
+}

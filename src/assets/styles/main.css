@@ -1,0 +1,163 @@
+@import "../fonts/all.css";
+
+
+/* region Global */
+body {
+    font-family: Montserrat, Helvetica, sans-serif;
+    margin: 0;
+}
+
+* {
+    user-select: none;
+}
+
+button {
+    border: 2px solid dodgerblue;
+    padding: 5px 18px;
+    background: white;
+    font-size: 16px;
+}
+
+#root {
+    display: block;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .title {
+    font-family: "Bodoni Moda", Times, serif;
+    font-optical-sizing: none;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 1.4em;
+}
+
+h1:first-letter, h2:first-letter, .title:first-letter {
+    font-family: "Chomsky", Times, serif;
+    font-size: 1.2em;
+    vertical-align: -.1em;
+    font-weight: 200;
+}
+/* endregion */
+/* region Main Window */
+#background {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    font-family: Chomsky, Times, serif;
+    font-size: 2cm;
+    color: #00000080
+}
+
+#front-layer {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    font-size: 1cm;
+    pointer-events: none;
+}
+
+#front-layer > .mic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2cm;
+    height: 2cm;
+    border: 2px solid black;
+    margin-bottom: 10px;
+    border-radius: 2cm;
+    box-shadow: 0 8px 16px 0 #00000080;
+    cursor: pointer;
+    transition:
+            border-color .2s,
+            color .2s,
+            margin-bottom .2s,
+            box-shadow .2s,
+            filter .2s;
+    pointer-events: all;
+    background: #FFFFFFB0;
+}
+
+#front-layer > .mic:hover {
+    margin-bottom: 14px;
+    box-shadow: 0 12px 16px 0 #00000080;
+    filter: brightness(1.3);
+}
+
+@keyframes mic-blink {
+    from {
+        -webkit-filter: brightness(1);
+    }
+    20% {
+        -webkit-filter: brightness(1.3);
+    }
+    to {
+        -webkit-filter: brightness(1);
+    }
+}
+
+#front-layer > .mic.hearing {
+    animation: mic-blink 1s infinite;
+    color: dodgerblue;
+    border-color: dodgerblue;
+}
+
+#window-manager {
+    display: block;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+}
+
+/* endregion */
+
+/* region Window Manager */
+
+#window-manager > .window {
+    border: 2px solid black;
+    padding: .5cm;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    height: fit-content;
+    max-width: 80vw;
+    overflow: auto;
+    position: relative;
+    background: #FFFFFFB0;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 16px 0 #00000020;
+    border-radius: 6px;
+}
+
+#window-manager > .window.temporary {
+    border-style: dotted;
+}
+
+#window-manager > .window > .close-button {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid #8888;
+    border-left: 2px solid #8888;
+    border-bottom-left-radius: 6px;
+    cursor: pointer;
+}
