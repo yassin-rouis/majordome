@@ -1,16 +1,18 @@
-import React, {useEffect, useRef, useState, type ReactNode} from "react";
+import React, {useEffect, useRef, useState, type ReactNode, type CSSProperties} from "react";
 import {XIcon} from "@phosphor-icons/react";
 
 type UINoteType = {
     children: ReactNode,
     initialPositionX?: number,
     initialPositionY?: number,
+    style: CSSProperties
 }
 
 export default function UINote({
                                     children,
                                     initialPositionX = 0,
                                     initialPositionY = 0,
+                                    style = {}
                                }: UINoteType) {
     const [alive, setAlive] = useState(true);
     const [xPosition, setXPosition] = useState(initialPositionX);
@@ -58,7 +60,7 @@ export default function UINote({
     function windowDrag_Up(): void {
         setIsDragging(false)
     }
-    return alive && <div ref={thisElement} className={"window"} style={{
+    return alive && <div ref={thisElement} className={"window"} style={{...style,
         top: yPosition, left: xPosition,
     }} onMouseOut={windowDrag_Up} onMouseDown={windowDrag_Down}
                          onMouseMove={windowDrag_Move}

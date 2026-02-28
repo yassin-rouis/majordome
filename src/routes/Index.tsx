@@ -1,5 +1,5 @@
 import {KeyIcon, MicrophoneIcon, MicrophoneSlashIcon} from "@phosphor-icons/react";
-import {type ReactNode, useEffect, useMemo, useState} from "react";
+import {type CSSProperties, type ReactNode, useEffect, useMemo, useState} from "react";
 import UINote from "./UINote.tsx";
 import {GeminiLiveSession} from "./GeminiLiveSession.ts";
 
@@ -26,6 +26,10 @@ const test_tools = [
                 "content"
             ]
         }
+    },
+    {
+        "name": "upscale_last_note",
+        "description": "Agrandi la dernière note créée"
     }
 ]
 
@@ -33,6 +37,7 @@ type Note = {
     name: string,
     content: string | ReactNode,
     isTemporary?: boolean,
+    style?: CSSProperties
 }
 
 export default function Index() {
@@ -91,6 +96,12 @@ export default function Index() {
                         name: tCall["title"],
                         content: <div dangerouslySetInnerHTML={{ __html: tCall["content"] }}></div>,
                     })
+                } else if (call.name == "upscale_last_note") {
+                    const oldNotes = notes;
+                    if(oldNotes.at(-1)) oldNotes.at(-1)!.style = {
+                        transform: "upscale(1.3)"
+                    }
+                    setNotes(oldNotes)
                 }
             })
                 .on("session:start", () => {
@@ -135,8 +146,13 @@ export default function Index() {
                 </span>
             </div>*/}
             {notes.map(n => {
-                return <UINote>
-                    {n.content}
+                return <UINote key={n.name} style={n.style || {}}>
+                    <div className="title">
+                        {n.name}
+                    </div>
+                    <div>
+                        {n.content}
+                    </div>
                 </UINote>
             })}
         </div>
