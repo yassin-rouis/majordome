@@ -81,7 +81,7 @@ export default function Index() {
             const session = new GeminiLiveSession({
                 apiKey,
                 tools: [{ functionDeclarations: test_tools }],
-                preshootMessage: "- Début du prompt Serveur - Tu es un assistant appelé 'Majordome', tu aides l'utilisateur à accomplir ses tâches. Dis directement bonjour pour commencer - Fin du prompt Serveur -"
+                preshootMessage: "- Début du prompt Serveur - Tu es un assistant appelé 'Majordome', tu aides l'utilisateur à accomplir ses tâches. Dis directement bonjour pour commencer. Commences à parler anglais jusqu'à ce que tu reconnaisses la langue de l'utilisateur - Fin du prompt Serveur -"
             });
 
             session.on("tool:call", (call) => {
@@ -144,8 +144,8 @@ export default function Index() {
         <div id="front-layer">
             <div className={"mic " + (session?.isRunning ? "hearing" : "")} onClick={hasApiKey ? toggle : askForApiKey}>
                 {  !hasApiKey && <KeyIcon weight={"fill"}/>}
-                {  session?.isRunning && hasApiKey && <MicrophoneIcon weight={"fill"}/>}
-                { !session?.isRunning && hasApiKey && <MicrophoneSlashIcon weight={"fill"}/>}
+                {  running && hasApiKey && <MicrophoneIcon weight={"fill"}/>}
+                { !running && hasApiKey && <MicrophoneSlashIcon weight={"fill"}/>}
             </div>
         </div>
     </>
